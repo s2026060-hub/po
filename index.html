@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9efff">
+  <title>HANAHO | Club Schedule</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <img class="app-icon" src="image/todo.svg" alt="">
+        <div>
+          <p class="eyebrow">MY CLUB SCHEDULE</p>
+          <h1>Sky Planner</h1>
+        </div>
+      </div>
+      <div class="clock-area">
+        <p id="current-date"></p>
+        <p id="current-time">00:00</p>
+      </div>
+    </header>
+
+    <section class="countdown-card">
+      <div class="countdown-content">
+        <p class="eyebrow">NEXT BIG EVENT</p>
+        <h2 id="event-name">次の大会</h2>
+        <p id="event-date" class="event-date">大会の日付を設定してください</p>
+        <div class="countdown-number">
+          <span id="countdown-days">--</span>
+          <span class="countdown-unit">DAYS LEFT</span>
+        </div>
+      </div>
+
+      <div class="countdown-settings">
+        <label for="event-name-input">大会名</label>
+        <input id="event-name-input" type="text"
+          maxlength="40" placeholder="例：夏季大会">
+
+        <label for="event-date-input">開催日</label>
+        <input id="event-date-input" type="date">
+
+        <button id="save-event" type="button">大会を設定</button>
+      </div>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR SCHEDULE</p>
+          <h2>カレンダー</h2>
+        </div>
+        <button id="show-all" class="text-button" type="button">
+          すべての予定
+        </button>
+      </div>
+
+      <div class="calendar">
+        <div class="calendar-header">
+          <button id="prev-month" type="button"
+            aria-label="前の月">‹</button>
+          <h3 id="calendar-month"></h3>
+          <button id="next-month" type="button"
+            aria-label="次の月">›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span>土</span>
+        </div>
+
+        <div id="calendar-days" class="calendar-days"></div>
+      </div>
+      <p id="selected-date-label" class="selected-date-label">
+        すべての予定を表示中
+      </p>
+    </section>
+
+    <section class="todo-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAILY TASKS</p>
+          <h2>やることリスト</h2>
+        </div>
+        <span id="task-count" class="task-count">0件</span>
+      </div>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">新しい予定を追加</label>
+        <input id="todo-input" type="text"
+          maxlength="100" placeholder="例：パート練習" required>
+
+        <div class="form-options">
+          <div>
+            <label for="todo-date">日付</label>
+            <input id="todo-date" type="date">
+          </div>
+
+          <div>
+            <label for="todo-priority">優先度</label>
+            <select id="todo-priority">
+              <option value="high">高</option>
+              <option value="medium" selected>中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="add-button" type="submit">
+          ＋ 予定を追加
+        </button>
+      </form>
+
+      <div class="list-heading">
+        <h3 id="list-title">すべての予定</h3>
+        <span id="completed-count">完了 0件</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        予定はありません。新しい予定を追加しましょう！
+      </p>
+    </section>
+
+    <footer>
+      <p>Make your own sky, one day at a time.</p>
+      <p>データはこのブラウザに保存されます。</p>
+    </footer>
+
+  </main>
+</body>
+</html>
